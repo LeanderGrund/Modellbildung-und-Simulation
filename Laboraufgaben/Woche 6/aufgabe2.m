@@ -29,8 +29,8 @@ if umfang == "alle"
     zeichneVergleiche(laeufe,namen,bildzeiten,ordner);
 end
 
-namen = ["Ring mit Lücke","Zwei Keime","S im Ring"];
-formen = ["offener-ring","zwei-keime","s-im-ring"];
+namen = ["Ring mit Lücke","Geschlossener Ring","HTW-Logo"];
+formen = ["offener-ring","geschlossener-ring","htw-logo"];
 bildzeiten = [0 1200];
 [zusatz,laeufe] = berechneFaelle(groesse,tEnde,bildzeiten, ...
     startSeeds,bewegungsSeeds,namen,[.02 .02 .02],[8 8 8],formen);

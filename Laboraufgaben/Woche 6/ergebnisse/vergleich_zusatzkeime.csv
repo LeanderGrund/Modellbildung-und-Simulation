@@ -1,0 +1,16 @@
+Fall,Dichte,Nachbarn,Keim,Startseed,Bewegungsseed,StartBeweglich,AggregatEnde,BeweglichEnde,LetzterZuwachs,KeineBeweglichenAb,Randkontakt
+Ring mit Lücke,0.02,8,offener-ring,101,201,3157,1726,1580,2999,NaN,NaN
+Ring mit Lücke,0.02,8,offener-ring,102,202,3073,1548,1676,3000,NaN,NaN
+Ring mit Lücke,0.02,8,offener-ring,103,203,3268,1843,1578,2996,NaN,NaN
+Ring mit Lücke,0.02,8,offener-ring,104,204,3137,1353,1937,2999,NaN,NaN
+Ring mit Lücke,0.02,8,offener-ring,105,205,3160,1804,1506,3000,NaN,NaN
+Geschlossener Ring,0.02,8,geschlossener-ring,101,201,3157,1745,1580,2999,NaN,NaN
+Geschlossener Ring,0.02,8,geschlossener-ring,102,202,3073,1567,1676,3000,NaN,NaN
+Geschlossener Ring,0.02,8,geschlossener-ring,103,203,3268,1862,1578,2996,NaN,NaN
+Geschlossener Ring,0.02,8,geschlossener-ring,104,204,3137,1371,1937,2999,NaN,NaN
+Geschlossener Ring,0.02,8,geschlossener-ring,105,205,3160,1822,1506,3000,NaN,NaN
+HTW-Logo,0.02,8,htw-logo,101,201,3157,2200,1330,3000,NaN,NaN
+HTW-Logo,0.02,8,htw-logo,102,202,3073,2184,1266,3000,NaN,NaN
+HTW-Logo,0.02,8,htw-logo,103,203,3268,2158,1488,3000,NaN,NaN
+HTW-Logo,0.02,8,htw-logo,104,204,3137,1909,1602,3000,NaN,NaN
+HTW-Logo,0.02,8,htw-logo,105,205,3160,2044,1487,2997,NaN,NaN

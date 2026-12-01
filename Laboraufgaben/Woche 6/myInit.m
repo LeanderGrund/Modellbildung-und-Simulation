@@ -4,7 +4,7 @@ function [G,p] = myInit(siz,p)
 arguments
     siz (1,2) double {mustBeReal,mustBeInteger,mustBePositive} = [200 200]
     p.N (1,1) double {mustBeReal,mustBeInRange(p.N,0,1)} = 0.02
-    p.keim (1,1) string {mustBeMember(p.keim,["einzel","linie","block","offener-ring","zwei-keime","s-im-ring"])} = "einzel"
+    p.keim (1,1) string {mustBeMember(p.keim,["einzel","linie","block","offener-ring","geschlossener-ring","htw-logo"])} = "einzel"
     p.nachbarn (1,1) double {mustBeMember(p.nachbarn,[4 8])} = 8
     p.dt (1,1) double {mustBeReal,mustBeInteger,mustBePositive} = 5
     p.tend (1,1) double {mustBeReal,mustBeInteger,mustBePositive} = 1000
@@ -23,23 +23,26 @@ switch p.keim
     case "block"
         assert(all(siz >= 3),'Der Block braucht mindestens ein 3 × 3 großes Gitter.');
         aggregat(zeile+(-1:1),spalte+(-1:1)) = true;
-    case "zwei-keime"
-        assert(siz(2) >= 25,'Zwei Keime brauchen mindestens 25 Spalten.');
-        aggregat(zeile,spalte+[-12 12]) = true;
-    case {"offener-ring","s-im-ring"}
+    case {"offener-ring","geschlossener-ring"}
         assert(all(siz >= 31),'Der Ring braucht mindestens ein 31 × 31 großes Gitter.');
         [x,y] = meshgrid(-15:15);
         radius = hypot(x,y);
         ring = radius >= 12 & radius <= 14;
         if p.keim == "offener-ring"
             ring(x > 0 & abs(y) <= 4) = false;
-        else
-            % Ein Rasterbuchstabe aus 5 × 7 Feldern, doppelt gezeichnet.
-            buchstabe = ['01111'; '10000'; '10000'; '01110'; ...
-                         '00001'; '00001'; '11110'] == '1';
-            ring(10:23,12:21) = repelem(buchstabe,2,2);
         end
         aggregat(zeile+(-15:15),spalte+(-15:15)) = ring;
+    case "htw-logo"
+        % Blockraster der HTW-Silhouette aus der Abbildung im Aufgabenblatt.
+        raster = ['100001000000000'; ...
+                  '011001100101010'; ...
+                  '101001000101010'; ...
+                  '101001100111101'] == '1';
+        logo = repelem(raster,4,4);
+        assert(all(siz >= size(logo)), ...
+            'Das HTW-Logo braucht mindestens 16 Zeilen und 60 Spalten.');
+        start = floor((siz-size(logo))/2)+1;
+        aggregat(start(1)+(0:size(logo,1)-1),start(2)+(0:size(logo,2)-1)) = logo;
 end
 
 % p.N ist die Belegungswahrscheinlichkeit je Richtungskanal.
