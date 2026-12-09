@@ -78,3 +78,5 @@ node_modules/
 !.env.example
 !.env.sample
 !.env.template
+
+Statistik/
