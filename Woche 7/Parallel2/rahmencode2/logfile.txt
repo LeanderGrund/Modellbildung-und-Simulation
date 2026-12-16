@@ -1,0 +1,18 @@
+
++ Start spmd_main, 0.4 mio cells
++ End, time = 4.447, 8.995 mio cells / s
+
+
++ Start spmd_main, 0.4 mio cells
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 12 workers.
++ End, time = 1.503, 26.62 mio cells / s
+
+
++ Start spmd_main, 1.44 mio cells
++ End, time = 4.052, 213.2 mio cells / s
+
+
++ Start spmd_main, 1.44 mio cells
++ End, time = 1.276, 676.9 mio cells / s
+
