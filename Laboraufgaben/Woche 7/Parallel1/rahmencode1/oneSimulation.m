@@ -16,7 +16,7 @@ for t = 1:steps
     vel = min(vel + 1, v_max);
 
     % 2. Abbremsen (Abstand zum Vordermann)
-    dist = diff([pos, pos(1) + L]) - 1;
+    dist = mod(diff([pos, pos(1)]), L) - 1;
     vel = min(vel, dist);
 
     % 3. Trödeln
